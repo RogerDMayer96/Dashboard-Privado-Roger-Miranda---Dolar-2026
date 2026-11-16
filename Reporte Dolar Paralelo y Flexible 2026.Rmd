@@ -625,7 +625,7 @@ library(dplyr)
 library(lubridate) # Asegúrate de tener cargado lubridate si necesitas trabajar con fechas
 
 promedio_por_semana <- promedio_por_semana %>%
-  filter(Semana >= as.POSIXct("2025-10-01"))
+  filter(Semana >= as.POSIXct("2025-11-01"))
 
 ts_semana <- ts(promedio_por_semana$Promedio, 
                 start = c(2025, isoweek(min(promedio_por_semana$Semana))), 
@@ -644,44 +644,44 @@ ts_semana <- ts(promedio_por_semana$Promedio,
 
 # Creamos variables de impulso 
 ds1 <- c(0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,    0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,    1,0,0,0,0,0,0,0,0,0,
+         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,1,0,0,0,0,    0,0,0,0,0,0,0,0,0,0,
          0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,    0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,    0,0,0,0,0,0,0,0,0,0)#51
+         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,    0,0,0,0,0,0,0,0,0,0)#46
 
 ds2 <- c(0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,    0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,1,0,0,0,0,0,0,0,0,    0,0,0,0,0,0,0,0,0,0,
+         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,1,0,0,0,    0,0,0,0,0,0,0,0,0,0,
          0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,    0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,    0,0,0,0,0,0,0,0,0,0)#42
+         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,    0,0,0,0,0,0,0,0,0,0)#47
 
 ds3 <- c(0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,    0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,    0,1,0,0,0,0,0,0,0,0,
+         0,0,0,0,0,0,0,1,0,0,   0,0,0,0,0,0,0,0,0,0,    0,0,0,0,0,0,0,0,0,0,
          0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,    0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,    0,0,0,0,0,0,0,0,0,0)#52
+         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,    0,0,0,0,0,0,0,0,0,0)#38
 
-ds4 <- c(0,0,0,0,1,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+ds4 <- c(0,0,1,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
          0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
          0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0)#5
+         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0)#3
 
 ds5 <- c(0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,1,     0,0,0,0,0,0,0,0,0,0,
+         0,0,0,0,0,0,0,0,0,1,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
          0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0)#50
+         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0)#40
 
-ds6 <- c(0,0,0,1,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+ds6 <- c(0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,1,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
          0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0)#4
+         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0)#45
 
-ds7 <- c(0,0,0,0,0,0,0,0,0,0,   1,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0)#11
-
-ds8 <- c(0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,1,0,     0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-         0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0)#49
+# ds7 <- c(0,0,0,0,0,0,0,0,0,0,   1,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+#          0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+#          0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+#          0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0)#11
+# 
+# ds8 <- c(0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+#          0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,1,0,     0,0,0,0,0,0,0,0,0,0,
+#          0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+#          0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0)#49
 
 # ds9 <- c(0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,1,0,     0,0,0,0,0,0,0,0,0,0,
 #          0,0,0,0,0,0,0,0,0,0,   0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
@@ -699,21 +699,21 @@ d_s3 <- ts(ds3, start = c(2025, isoweek(min(promedio_por_semana$Semana))), frequ
 d_s4 <- ts(ds4, start = c(2025, isoweek(min(promedio_por_semana$Semana))), frequency = 52)
 d_s5 <- ts(ds5, start = c(2025, isoweek(min(promedio_por_semana$Semana))), frequency = 52)
 d_s6 <- ts(ds6, start = c(2025, isoweek(min(promedio_por_semana$Semana))), frequency = 52)
-d_s7 <- ts(ds7, start = c(2026, isoweek(min(promedio_por_semana$Semana))), frequency = 52)
-d_s8 <- ts(ds8, start = c(2025, isoweek(min(promedio_por_semana$Semana))), frequency = 52)
+# d_s7 <- ts(ds7, start = c(2026, isoweek(min(promedio_por_semana$Semana))), frequency = 52)
+# d_s8 <- ts(ds8, start = c(2025, isoweek(min(promedio_por_semana$Semana))), frequency = 52)
 # d_s9 <- ts(ds7, start = c(2025, isoweek(min(promedio_por_semana$Semana))), frequency = 52)
 # d_s10 <- ts(ds8, start = c(2025, isoweek(min(promedio_por_semana$Semana))), frequency = 52)
 
-exogen <- ts.intersect(d_s1,d_s2)
+exogen <- ts.intersect(d_s1,d_s2,d_s3,d_s4)
  
 exogen1 <-window(exogen, start = c(2025, isoweek(min(promedio_por_semana$Semana))),
-                 end=c(2026, 45))
-exogen2<-window(exogen, start = c(2026, 46))
+                 end=c(2026, 46))
+exogen2<-window(exogen, start = c(2026, 47))
 
 exogen2 <- matrix(0, nrow = 14, ncol = 1)
 
 modelo1 <- Arima(ts_semana,
-                 order = c(2,2,1),
+                 order = c(0,2,1),
                 xreg = as.matrix(exogen1),
                  include.mean = TRUE)
 summary(modelo1)
@@ -727,7 +727,7 @@ Box.test(resid02, type="Ljung-Box")
 ## Column 2
 ### Tabla
 ```{r}
-exogen2 <- matrix(0, nrow = 6, ncol = 2)
+exogen2 <- matrix(0, nrow = 6, ncol = 4)
 
 pronostico <- forecast(modelo1,
                        h = 6, level = c(20,30,40,50,60,70,80,90,95),
@@ -736,8 +736,8 @@ pronostico <- forecast(modelo1,
 pronostico2026 <- data.frame(pronostico)
 
 pronostico2026 <- pronostico2026 %>% 
-  mutate(Fecha = c("15/NOV/2026","22/NOV/2026","29/NOV/2026",
-                   "06/DIC/2026","13/DIC/2026","20/DIC/2026")) %>% 
+  mutate(Fecha = c("22/NOV/2026","29/NOV/2026",
+                   "06/DIC/2026","13/DIC/2026","20/DIC/2026","27/DIC/2026")) %>% 
   select(Fecha, everything())
 
 pronostico2026$Point.Forecast <- round(pronostico2026$Point.Forecast,2)
@@ -770,7 +770,7 @@ kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
 
 ### Gráfica
 ```{r, fig.width=10, fig.height=6}
-fechas_labels <- c("15 Noviembre 26","22 Noviembre 26","29 Noviembre 26","06 Diciembre 26","13 Diciembre 26","20 Diciembre 26")
+fechas_labels <- c("22 Noviembre 26","29 Noviembre 26","06 Diciembre 26","13 Diciembre 26","20 Diciembre 26","27 Diciembre 26")
 tiempos_x <- as.numeric(time(pronostico$mean))
 
 autoplot(pronostico) +
@@ -781,7 +781,7 @@ autoplot(pronostico) +
   geom_hline(yintercept = pronostico2026$Hi.95[1], linetype = "dashed",
              color = "red", size = 1.1) +
 scale_x_continuous(breaks = tiempos_x, labels = fechas_labels) +
-  coord_cartesian(xlim=c(2026.4,2026.945), ylim=c(9,14.5)) +
+  coord_cartesian(xlim=c(2026.5,2026.965), ylim=c(9,14.5)) +
   labs(title = "Proyección del promedio semanal (Bs) del Dólar Blue",
     subtitle = "Octubre 2026", y = "Promedio Bs", x = "")  + theme_minimal() +
   theme(plot.background = element_rect(fill = "#0d1117", color = NA),
@@ -802,30 +802,30 @@ scale_x_continuous(breaks = tiempos_x, labels = fechas_labels) +
 
 ### LUNES
 ```{r}
-dias <- c("lunes.12.octubre","lunes.19.octubre","lunes.26.octubre","lunes.02.noviembre",
-          "martes.13.octubre","martes.20.octubre","martes.27.octubre","martes.03.noviembre",
-          "miercoles.14.octubre","miercoles.21.octubre","miercoles.28.octubre","miercoles.04.noviembre",
-          "jueves.15.octubre","jueves.22.octubre","jueves.29.octubre","jueves.05.noviembre",
-          "viernes.16.octubre","viernes.23.octubre","viernes.30.octubre","viernes.06.noviembre",
-          "sabado.17.octubre","sabado.24.octubre","sabado.31.octubre","sabado.07.noviembre",
-          "domingo.18.octubre","domingo.25.octubre","domingo.01.noviembre","domingo.08.noviembre")
-fechas <- c("2026-09-28","2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-02",
-            "2026-09-29","2026-10-06","2026-10-13","2026-10-20","2026-10-27","2026-11-03",
-            "2026-09-30","2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04",
-            "2026-10-01","2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-05",
-            "2026-10-02","2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06",
-            "2026-10-03","2026-10-10","2026-10-17","2026-10-24","2026-10-31","2026-11-07",
-            "2026-10-04","2026-10-11","2026-10-18","2026-10-25","2026-11-01","2026-11-08")
+dias <- c("lunes.19.octubre","lunes.26.octubre","lunes.02.noviembre","lunes.09.noviembre",
+          "martes.20.octubre","martes.27.octubre","martes.03.noviembre","martes.10.noviembre",
+          "miercoles.21.octubre","miercoles.28.octubre","miercoles.04.noviembre","miercoles.11.noviembre",
+          "jueves.22.octubre","jueves.29.octubre","jueves.05.noviembre","jueves.12.noviembre",
+          "viernes.23.octubre","viernes.30.octubre","viernes.06.noviembre","viernes.13.noviembre",
+          "sabado.24.octubre","sabado.31.octubre","sabado.07.noviembre","sabado.14.noviembre",
+          "domingo.25.octubre","domingo.01.noviembre","domingo.08.noviembre","domingo.15.noviembre")
+fechas <- c("2026-09-28","2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-02","2026-11-09",
+            "2026-09-29","2026-10-06","2026-10-13","2026-10-20","2026-10-27","2026-11-03","2026-11-10",
+            "2026-09-30","2026-10-07","2026-10-14","2026-10-21","2026-10-28","2026-11-04","2026-11-11",
+            "2026-10-01","2026-10-08","2026-10-15","2026-10-22","2026-10-29","2026-11-05","2026-11-12",
+            "2026-10-02","2026-10-09","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-13",
+            "2026-10-03","2026-10-10","2026-10-17","2026-10-24","2026-10-31","2026-11-07","2026-11-14",
+            "2026-10-04","2026-10-11","2026-10-18","2026-10-25","2026-11-01","2026-11-08","2026-11-15")
 
 for (i in 1:length(dias)) {assign(dias[i], df %>% 
                                     filter(format(fecha, "%Y-%m-%d") == fechas[i]))}
 
-dias <- list(lunes.12.octubre,lunes.19.octubre,lunes.26.octubre,lunes.02.noviembre)
-dias_nombres <- c("Lunes 12 Octubre","Lunes 19 Octubre","Lunes 26 Octubre","Lunes 02 Noviembre")
+dias <- list(lunes.19.octubre,lunes.26.octubre,lunes.02.noviembre,lunes.09.noviembre)
+dias_nombres <- c("Lunes 19 Octubre","Lunes 26 Octubre","Lunes 02 Noviembre","Lunes 09 Noviembre")
 
 df_semana <- do.call(rbind, dias)
 df_semana$dia <- factor(rep(dias_nombres, sapply(dias, nrow)), levels = dias_nombres)
-df_semana$hora <- as.POSIXct(paste("2026-11-02", format(df_semana$fecha, "%H:%M:%S")))
+df_semana$hora <- as.POSIXct(paste("2026-11-09", format(df_semana$fecha, "%H:%M:%S")))
 library(ggthemes)
 a <- ggplot(df_semana, aes(x = hora, y = (precio))) +
   geom_line(color="#0D5C63") +
@@ -853,12 +853,12 @@ data_lunes <- df_semana
 ### MARTES
 
 ```{r}
-dias <- list(martes.13.octubre,martes.20.octubre,martes.27.octubre,martes.03.noviembre)
-dias_nombres <- c("Martes 13 Octubre","Martes 20 Octubre","Martes 27 Octubre","Martes 03 Noviembre")
+dias <- list(martes.20.octubre,martes.27.octubre,martes.03.noviembre,martes.10.noviembre)
+dias_nombres <- c("Martes 20 Octubre","Martes 27 Octubre","Martes 03 Noviembre","Martes 10 Noviembre")
 
 df_semana <- do.call(rbind, dias)
 df_semana$dia <- factor(rep(dias_nombres, sapply(dias, nrow)), levels = dias_nombres)
-df_semana$hora <- as.POSIXct(paste("2026-11-03", format(df_semana$fecha, "%H:%M:%S")))
+df_semana$hora <- as.POSIXct(paste("2026-11-10", format(df_semana$fecha, "%H:%M:%S")))
 
 a <- ggplot(df_semana, aes(x = hora, y = (precio))) +
   geom_line(color="#0D5C63") +
@@ -887,12 +887,12 @@ data_martes <- df_semana
 ### MIERCOLES
 
 ```{r}
-dias <- list(miercoles.14.octubre,miercoles.21.octubre,miercoles.28.octubre,miercoles.04.noviembre)
-dias_nombres <- c("Miercoles 14 Octubre","Miercoles 21 Octubre","Miercoles 28 Octubre","Miercoles 04 Noviembre")
+dias <- list(miercoles.21.octubre,miercoles.28.octubre,miercoles.04.noviembre,miercoles.11.noviembre)
+dias_nombres <- c("Miercoles 21 Octubre","Miercoles 28 Octubre","Miercoles 04 Noviembre","Miercoles 11 Noviembre")
 
 df_semana <- do.call(rbind, dias)
 df_semana$dia <- factor(rep(dias_nombres, sapply(dias, nrow)), levels = dias_nombres)
-df_semana$hora <- as.POSIXct(paste("2026-11-04", format(df_semana$fecha, "%H:%M:%S")))
+df_semana$hora <- as.POSIXct(paste("2026-11-11", format(df_semana$fecha, "%H:%M:%S")))
 
 a <- ggplot(df_semana, aes(x = hora, y = (precio))) +
   geom_line(color="#0D5C63") +
@@ -920,12 +920,12 @@ data_miercoles <- df_semana
 ### JUEVES 
 
 ```{r}
-dias <- list(jueves.15.octubre,jueves.22.octubre,jueves.29.octubre,jueves.05.noviembre)
-dias_nombres <- c("Jueves 15 Octubre","Jueves 22 Octubre","Jueves 29 Octubre","Jueves 05 Noviembre")
+dias <- list(jueves.22.octubre,jueves.29.octubre,jueves.05.noviembre,jueves.12.noviembre)
+dias_nombres <- c("Jueves 22 Octubre","Jueves 29 Octubre","Jueves 05 Noviembre","Jueves 12 Noviembre")
 
 df_semana <- do.call(rbind, dias)
 df_semana$dia <- factor(rep(dias_nombres, sapply(dias, nrow)), levels = dias_nombres)
-df_semana$hora <- as.POSIXct(paste("2026-11-05", format(df_semana$fecha, "%H:%M:%S")))
+df_semana$hora <- as.POSIXct(paste("2026-11-12", format(df_semana$fecha, "%H:%M:%S")))
 
 a <- ggplot(df_semana, aes(x = hora, y = (precio))) +
   geom_line(color="#0D5C63") +
@@ -953,12 +953,12 @@ data_jueves <- df_semana
 ### VIERNES
 
 ```{r}
-dias <- list(viernes.16.octubre,viernes.23.octubre,viernes.30.octubre,viernes.06.noviembre)
-dias_nombres <- c("Viernes 16 Octubre","Viernes 23 Octubre","Viernes 30 Octubre","Viernes 06 Noviembre")
+dias <- list(viernes.23.octubre,viernes.30.octubre,viernes.06.noviembre,viernes.13.noviembre)
+dias_nombres <- c("Viernes 23 Octubre","Viernes 30 Octubre","Viernes 06 Noviembre","Viernes 13 Noviembre")
 
 df_semana <- do.call(rbind, dias)
 df_semana$dia <- factor(rep(dias_nombres, sapply(dias, nrow)), levels = dias_nombres)
-df_semana$hora <- as.POSIXct(paste("2026-11-05", format(df_semana$fecha, "%H:%M:%S")))
+df_semana$hora <- as.POSIXct(paste("2026-11-13", format(df_semana$fecha, "%H:%M:%S")))
 
 a <- ggplot(df_semana, aes(x = hora, y = (precio))) +
   geom_line(color="#0D5C63") +
@@ -986,12 +986,12 @@ data_viernes <- df_semana
 ### SABADO
 
 ```{r}
-dias <- list(sabado.17.octubre,sabado.24.octubre,sabado.31.octubre,sabado.07.noviembre)
-dias_nombres <- c("Sabado 17 Octubre","Sabado 24 Octubre","Sabado 31 Octubre","Sabado 07 Noviembre")
+dias <- list(sabado.24.octubre,sabado.31.octubre,sabado.07.noviembre,sabado.14.noviembre)
+dias_nombres <- c("Sabado 24 Octubre","Sabado 31 Octubre","Sabado 07 Noviembre","Sabado 14 Noviembre")
 
 df_semana <- do.call(rbind, dias)
 df_semana$dia <- factor(rep(dias_nombres, sapply(dias, nrow)), levels = dias_nombres)
-df_semana$hora <- as.POSIXct(paste("2026-11-07", format(df_semana$fecha, "%H:%M:%S")))
+df_semana$hora <- as.POSIXct(paste("2026-11-14", format(df_semana$fecha, "%H:%M:%S")))
 
 a <- ggplot(df_semana, aes(x = hora, y = (precio))) +
   geom_line(color="#0D5C63") +
@@ -1019,12 +1019,12 @@ data_sabado <- df_semana
 ### DOMINGO
 
 ```{r}
-dias <- list(domingo.18.octubre,domingo.25.octubre,domingo.01.noviembre,domingo.08.noviembre)
-dias_nombres <- c("Domingo 18 Octubre","Domingo 25 Octubre","Domingo 01 Noviembre","Domingo 08 Noviembre")
+dias <- list(domingo.25.octubre,domingo.01.noviembre,domingo.08.noviembre,domingo.15.noviembre)
+dias_nombres <- c("Domingo 25 Octubre","Domingo 01 Noviembre","Domingo 08 Noviembre","Domingo 15 Noviembre")
 
 df_semana <- do.call(rbind, dias)
 df_semana$dia <- factor(rep(dias_nombres, sapply(dias, nrow)), levels = dias_nombres)
-df_semana$hora <- as.POSIXct(paste("2026-11-08", format(df_semana$fecha, "%H:%M:%S")))
+df_semana$hora <- as.POSIXct(paste("2026-11-15", format(df_semana$fecha, "%H:%M:%S")))
 
 a <- ggplot(df_semana, aes(x = hora, y = (precio))) +
   geom_line(color="#0D5C63") +
@@ -2101,44 +2101,6 @@ library(lubridate)
 library(forecast)
 
 # ------------------------------------------------------------------------------
-# Wrapper de seguridad para Arima(): NO cambia la metodologia (mismos order/xreg).
-# Solo evita que el reporte entero se caiga si, por datos nuevos del scraping,
-# alguna dummy de intervencion quedo en todo-ceros (columna sin varianza) o si
-# optim() no logra converger. En el caso normal (todo bien) el resultado es
-# identico a llamar Arima() directamente.
-# ------------------------------------------------------------------------------
-fit_arima_safe <- function(y, order, xreg = NULL, include.mean = TRUE, ...) {
-  xreg_ok <- xreg
-  if (!is.null(xreg_ok)) {
-    xreg_ok <- as.matrix(xreg_ok)
-    # Descarta columnas sin varianza (dummies que quedaron en 0 por truncamiento)
-    keep <- apply(xreg_ok, 2, function(col) stats::sd(col, na.rm = TRUE) > 0)
-    if (!all(keep)) {
-      message("fit_arima_safe: se omiten columnas de xreg sin varianza -> ",
-              paste(colnames(xreg_ok)[!keep], collapse = ", "))
-    }
-    xreg_ok <- xreg_ok[, keep, drop = FALSE]
-    if (ncol(xreg_ok) == 0) xreg_ok <- NULL
-  }
-
-  modelo <- tryCatch(
-    forecast::Arima(y, order = order, xreg = xreg_ok, include.mean = include.mean, ...),
-    error = function(e) {
-      message("fit_arima_safe: Arima() fallo (", conditionMessage(e),
-              "). Usando auto.arima() como respaldo.")
-      tryCatch(
-        forecast::auto.arima(y, xreg = xreg_ok),
-        error = function(e2) {
-          message("fit_arima_safe: auto.arima() tambien fallo (", conditionMessage(e2),
-                   "). Usando auto.arima() sin xreg.")
-          forecast::auto.arima(y)
-        }
-      )
-    }
-  )
-  modelo
-}
-# ------------------------------------------------------------------------------
 
 # 1. Filtro inicial y días de la semana
 df_dia <- df_dia %>%
@@ -2156,10 +2118,10 @@ df_dia <- df_dia %>%
 # LUNES
 # ==============================================================================
 df_dia_norm <- df_dia %>%
-  filter(Dia >= as.POSIXct("2025-11-01"))
+  filter(Dia >= as.POSIXct("2025-12-01"))
 
 df_lunes <- df_dia_norm %>% filter(Detalle == "Lunes")
-ts_semana_lunes <- ts(df_lunes$Promedio, start = c(2025, 45), frequency = 52)
+ts_semana_lunes <- ts(df_lunes$Promedio, start = c(2025, 50), frequency = 52)
 
 modelo_lunes <- auto.arima(ts_semana_lunes)
 # summary(modelo_lunes)
@@ -2169,35 +2131,35 @@ modelo_lunes <- auto.arima(ts_semana_lunes)
 # modelo_lunes$residuals
 
 ds1 <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,1,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #46
-ds2 <- ts(c(0,0,1,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #3
-ds3 <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
             0,0,0,0,0,0,0,0,0,0,     1,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
             0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
             0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #41
-# ds4 <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-#             0,0,0,0,0,0,0,0,0,0,     1,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-#             0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-#             0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-#           start = c(2025, 45), frequency = 52) #41
-# ds5 <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,1,0,0,
-#             0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-#             0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-#             0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-#           start = c(2026, 2), frequency = 52) #28
-# ds6 <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,1,0,
-#             0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-#             0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-#             0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-#           start = c(2026, 2), frequency = 52) #29
+          start = c(2025, 50), frequency = 52) #41
+ds2 <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+            0,0,0,1,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
+          start = c(2025, 50), frequency = 52) #34
+ds3 <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+            0,0,0,0,0,0,0,0,0,0,     0,1,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
+          start = c(2025, 50), frequency = 52) #42
+ds4 <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+            0,1,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
+          start = c(2025, 50), frequency = 52) #32
+ds5 <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+            0,0,0,0,0,0,0,0,0,1,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
+          start = c(2025, 50), frequency = 52) #40
+ds6 <- ts(c(0,0,1,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+            0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
+          start = c(2025, 50), frequency = 52) #3
 # ds7 <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
 #             0,1,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
 #             0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
@@ -2216,10 +2178,10 @@ ds3 <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,
 #             0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
 #           start = c(2025, 7), frequency = 52) #21
 
-exogen_lunes <- cbind(ds1,ds2)
+exogen_lunes <- cbind(ds1,ds2,ds3,ds4,ds5,ds6)
 exogen1 <- head(exogen_lunes, length(ts_semana_lunes))
 
-modelo1 <- Arima(ts_semana_lunes, order = c(4,2,0), xreg = as.matrix(exogen1), include.mean = F)
+modelo1 <- Arima(ts_semana_lunes, order = c(0,1,0), xreg = as.matrix(exogen1), include.mean = F)
 
 # summary(modelo1)
 # resid01 <- modelo1$residuals
@@ -2229,14 +2191,14 @@ modelo1 <- Arima(ts_semana_lunes, order = c(4,2,0), xreg = as.matrix(exogen1), i
 
 exogen2 <- matrix(0, nrow = 4, ncol = ncol(modelo1$xreg))
 # 3. Ejecuta el pronóstico (ahora sí funcionará sin errores)
-pronostico <- forecast(modelo1, h = 4, level = c(15), xreg = exogen2)
+pronostico <- forecast(modelo1, h = 4, level = c(35), xreg = exogen2)
 pronostico_lunes <- pronostico$lower[1]
 
 # ==============================================================================
 # MARTES
 # ==============================================================================
 df_martes <- df_dia_norm %>% filter(Detalle == "Martes")
-ts_semana_martes <- ts(df_martes$Promedio, start = c(2025, 45), frequency = 52)
+ts_semana_martes <- ts(df_martes$Promedio, start = c(2025, 49), frequency = 52)
 
 modelo_martes <- auto.arima(ts_semana_martes)
 
@@ -2247,35 +2209,35 @@ modelo_martes <- auto.arima(ts_semana_martes)
 # modelo_martes$residuals
 
 ds1_mar <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,1,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,1,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #46
-ds2_mar <- ts(c(0,0,1,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+          start = c(2025, 49), frequency = 52) #42
+ds2_mar <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,1,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #3
+          start = c(2025, 49), frequency = 52) #43
 ds3_mar <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,1,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,1,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #47
+          start = c(2025, 49), frequency = 52) #34
 ds4_mar <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,1,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,1,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #38
-ds5_mar <- ts(c(0,0,0,0,0,0,0,1,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+          start = c(2025, 49), frequency = 52) #35
+ds5_mar <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,1,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
+          start = c(2025, 49), frequency = 52) #33
+ds6_mar <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,1,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #8
-# ds6_mar <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,1,0,0,0,
-#                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-#                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-#                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-#           start = c(2026, 3), frequency = 52) #27
+          start = c(2025, 49), frequency = 52) #22
 # ds7_mar <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
 #                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,1,0,0,0,     0,0,0,0,0,0,0,0,0,0,
 #                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
@@ -2292,10 +2254,10 @@ ds5_mar <- ts(c(0,0,0,0,0,0,0,1,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,
 #                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
 #           start = c(2025, 7), frequency = 52) #39
 
-exogen_mar <- cbind(ds1_mar,ds2_mar,ds3_mar,ds4_mar,ds5_mar)
+exogen_mar <- cbind(ds1_mar)
 exogen1_mar <- head(exogen_mar, length(ts_semana_martes))
 
-modelo1_mar <- Arima(ts_semana_martes, order = c(3,2,1), xreg = as.matrix(exogen1_mar), include.mean = T)
+modelo1_mar <- Arima(ts_semana_martes, order = c(1,1,0), xreg = as.matrix(exogen1_mar), include.mean = T)
 
 # summary(modelo1_mar)
 # resid01 <- modelo1_mar$residuals
@@ -2304,14 +2266,14 @@ modelo1_mar <- Arima(ts_semana_martes, order = c(3,2,1), xreg = as.matrix(exogen
 # Box.test(resid01, type="Ljung-Box")
 
 exogen2_mar <- matrix(0, nrow = 4, ncol = ncol(modelo1_mar$xreg))
-pronostico_mar <- forecast(modelo1_mar, h = 4, level = c(15), xreg = exogen2_mar)
+pronostico_mar <- forecast(modelo1_mar, h = 4, level = c(35), xreg = exogen2_mar)
 pronostico_martes <- pronostico_mar$lower[1]
 
 # ==============================================================================
 # MIÉRCOLES
 # ==============================================================================
 df_miercoles <- df_dia_norm %>% filter(Detalle == "Miércoles")
-ts_semana_miercoles <- ts(df_miercoles$Promedio, start = c(2025, 45), frequency = 52)
+ts_semana_miercoles <- ts(df_miercoles$Promedio, start = c(2025, 49), frequency = 52)
 
 modelo_miercoles <- auto.arima(ts_semana_miercoles)
 # summary(modelo_miercoles)
@@ -2321,45 +2283,45 @@ modelo_miercoles <- auto.arima(ts_semana_miercoles)
 # modelo_miercoles$residuals
 
 ds1_mie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,1,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,1,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #46
-ds2_mie <- ts(c(0,1,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+          start = c(2025, 49), frequency = 52) #42
+ds2_mie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,1,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #2
+          start = c(2025, 49), frequency = 52) #43
 ds3_mie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,1,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #47
-ds4_mie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,1,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #38
-ds5_mie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,1,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #26
-ds6_mie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,1,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #39
-ds7_mie <- ts(c(0,0,0,0,1,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #5
-ds8_mie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,1,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #44
+          start = c(2025, 49), frequency = 52) #34
+ds4_mie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,1,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
+          start = c(2025, 49), frequency = 52) #35
+ds5_mie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,1,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
+          start = c(2025, 49), frequency = 52) #22
+ds6_mie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,1,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
+          start = c(2025, 49), frequency = 52) #40
+# ds7_mie <- ts(c(0,0,0,0,1,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+#                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+#                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+#                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
+#           start = c(2025, 45), frequency = 52) #5
+# ds8_mie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+#                 0,0,0,1,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+#                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+#                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
+#           start = c(2025, 45), frequency = 52) #44
 
 # ds9_mie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,1,0,     0,0,0,0,0,0,0,0,0,0,
 #                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
@@ -2374,10 +2336,10 @@ ds8_mie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,
 #           start = c(2025, 31), frequency = 52) #53
 
 
-exogen_mie <- cbind(ds1_mie,ds2_mie,ds3_mie,ds4_mie)
+exogen_mie <- cbind(ds1_mie,ds2_mie,ds3_mie,ds4_mie,ds5_mie)
 exogen1_mie <- head(exogen_mie, length(ts_semana_miercoles))
 
-modelo1_mie <- Arima(ts_semana_miercoles, order = c(1,1,0), xreg = as.matrix(exogen1_mie), include.mean = TRUE)
+modelo1_mie <- Arima(ts_semana_miercoles, order = c(0,1,1), xreg = as.matrix(exogen1_mie), include.mean = TRUE)
  
 # summary(modelo1_mie)
 # resid01 <- modelo1_mie$residuals
@@ -2386,13 +2348,13 @@ modelo1_mie <- Arima(ts_semana_miercoles, order = c(1,1,0), xreg = as.matrix(exo
 # Box.test(resid01, type="Ljung-Box")
 
 exogen2_mie <- matrix(0, nrow = 4, ncol = ncol(modelo1_mie$xreg))
-pronostico_mie <- forecast(modelo1_mie, h = 4, level = c(15), xreg = exogen2_mie)
+pronostico_mie <- forecast(modelo1_mie, h = 4, level = c(35), xreg = exogen2_mie)
 pronostico_miercoles <- pronostico_mie$lower[1]
 
 # JUEVES
 # ==============================================================================
 df_jueves <- df_dia_norm %>% filter(Detalle == "Jueves")
-ts_semana_jueves <- ts(df_jueves$Promedio, start = c(2025, 45), frequency = 52)
+ts_semana_jueves <- ts(df_jueves$Promedio, start = c(2025, 49), frequency = 52)
 
 modelo_jueves <- auto.arima(ts_semana_jueves)
 # summary(modelo_jueves)
@@ -2402,35 +2364,35 @@ modelo_jueves <- auto.arima(ts_semana_jueves)
 # modelo_jueves$residuals
 
 ds1_jue <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,1,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,1,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #47
-ds2_jue <- ts(c(0,0,0,0,0,0,1,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+          start = c(2025, 49), frequency = 52) #34
+ds2_jue <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,1,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #7
+          start = c(2025, 49), frequency = 52) #42
 ds3_jue <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,1,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,1,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #38
-ds4_jue <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,1,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+          start = c(2025, 49), frequency = 52) #43
+ds4_jue <- ts(c(0,0,1,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #46
+          start = c(2025, 49), frequency = 52) #3
 ds5_jue <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,1,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,1,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #40
-ds6_jue <- ts(c(0,0,0,0,0,0,0,1,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+          start = c(2025, 49), frequency = 52) #32
+ds6_jue <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,1,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #8
+          start = c(2025, 49), frequency = 52) #36
 # ds7_jue <- ts(c(0,0,0,0,0,0,0,0,1,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
 #                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
 #                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
@@ -2452,10 +2414,10 @@ ds6_jue <- ts(c(0,0,0,0,0,0,0,1,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,
 #                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
 #           start = c(2025, 30), frequency = 52) #28
 
-exogen_jue <- cbind(ds1_jue,ds2_jue,ds3_jue)
+exogen_jue <- cbind(ds1_jue,ds2_jue,ds3_jue,ds4_jue,ds5_jue,ds6_jue)
 exogen1_jue <- head(exogen_jue, length(ts_semana_jueves))
 
-modelo1_jue <- Arima(ts_semana_jueves, order = c(0,1,0), xreg = as.matrix(exogen1_jue), include.mean = TRUE)
+modelo1_jue <- Arima(ts_semana_jueves, order = c(2,1,1), xreg = as.matrix(exogen1_jue), include.mean = TRUE)
 
 # summary(modelo1_jue)
 # resid01 <- modelo1_jue$residuals
@@ -2464,14 +2426,14 @@ modelo1_jue <- Arima(ts_semana_jueves, order = c(0,1,0), xreg = as.matrix(exogen
 # Box.test(resid01, type="Ljung-Box")
 
 exogen2_jue <- matrix(0, nrow = 4, ncol = ncol(modelo1_jue$xreg))
-pronostico_jue <- forecast(modelo1_jue, h = 4, level = c(15), xreg = exogen2_jue)
+pronostico_jue <- forecast(modelo1_jue, h = 4, level = c(35), xreg = exogen2_jue)
 pronostico_jueves <- pronostico_jue$lower[1]
 
 # ==============================================================================
 # VIERNES
 # ==============================================================================
 df_viernes <- df_dia_norm %>% filter(Detalle == "Viernes")
-ts_semana_viernes <- ts(df_viernes$Promedio, start = c(2025, 45), frequency = 52)
+ts_semana_viernes <- ts(df_viernes$Promedio, start = c(2025, 49), frequency = 52)
 
 modelo_viernes <- auto.arima(ts_semana_viernes)
 # summary(modelo_viernes)
@@ -2481,30 +2443,30 @@ modelo_viernes <- auto.arima(ts_semana_viernes)
 # modelo_viernes$residuals
 
 ds1_vie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,1,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,1,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #38
+          start = c(2025, 49), frequency = 52) #34
 ds2_vie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,1,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     1,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #45
-ds3_vie <- ts(c(0,0,0,0,0,0,1,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+          start = c(2025, 49), frequency = 52) #41
+ds3_vie <- ts(c(0,0,1,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #7
+          start = c(2025, 49), frequency = 52) #3
 ds4_vie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,1,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,1,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #40
-ds5_vie <- ts(c(0,0,0,0,1,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+          start = c(2025, 49), frequency = 52) #32
+ds5_vie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,1,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #5
+          start = c(2025, 49), frequency = 52) #36
 # ds6_vie <- ts(c(0,0,0,0,0,0,0,0,0,1,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
 #                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
 #                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
@@ -2532,10 +2494,10 @@ ds5_vie <- ts(c(0,0,0,0,1,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,
 #           start = c(2025, 30), frequency = 52) #5
 
 
-exogen_vie <- cbind(ds1_vie,ds2_vie)
+exogen_vie <- cbind(ds1_vie,ds2_vie,ds3_vie,ds4_vie,ds5_vie)
 exogen1_vie <- head(exogen_vie, length(ts_semana_viernes))
 
-modelo1_vie <- Arima(ts_semana_viernes, order = c(0,1,0), xreg = as.matrix(exogen1_vie), include.mean = TRUE)
+modelo1_vie <- Arima(ts_semana_viernes, order = c(2,1,1), xreg = as.matrix(exogen1_vie), include.mean = TRUE)
 
 # summary(modelo1_vie)
 # resid01 <- modelo1_vie$residuals
@@ -2544,14 +2506,14 @@ modelo1_vie <- Arima(ts_semana_viernes, order = c(0,1,0), xreg = as.matrix(exoge
 # Box.test(resid01, type="Ljung-Box")
 
 exogen2_vie <- matrix(0, nrow = 4, ncol = ncol(modelo1_vie$xreg))
-pronostico_vie <- forecast(modelo1_vie, h = 4, level = c(15), xreg = exogen2_vie)
+pronostico_vie <- forecast(modelo1_vie, h = 4, level = c(35), xreg = exogen2_vie)
 pronostico_viernes <- pronostico_vie$lower[1]
 
 # ==============================================================================
 # SÁBADO
 # ==============================================================================
 df_sabado <- df_dia_norm %>% filter(Detalle == "Sábado")
-ts_semana_sabado <- ts(df_sabado$Promedio, start = c(2025, 45), frequency = 52)
+ts_semana_sabado <- ts(df_sabado$Promedio, start = c(2025, 49), frequency = 52)
 
 modelo_sabado <- auto.arima(ts_semana_sabado)
 # summary(modelo_sabado)
@@ -2561,35 +2523,35 @@ modelo_sabado <- auto.arima(ts_semana_sabado)
 # modelo_sabado$residuals
 
 ds1_sab <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,1,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,1,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #38
+          start = c(2025, 49), frequency = 52) #34
 ds2_sab <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,1,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     1,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #45
-ds3_sab <- ts(c(0,0,0,0,1,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #5
-ds4_sab <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+          start = c(2025, 49), frequency = 52) #41
+ds3_sab <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,1,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #36
+          start = c(2025, 49), frequency = 52) #36
+ds4_sab <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,1,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
+          start = c(2025, 49), frequency = 52) #32
 ds5_sab <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,1,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #40
-ds6_sab <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,1,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+          start = c(2025, 49), frequency = 52) #40
+ds6_sab <- ts(c(0,0,0,0,0,0,0,0,1,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 45), frequency = 52) #44
+          start = c(2025, 49), frequency = 52) #9
 # ds7_sab <- ts(c(0,0,1,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
 #                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
 #                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
@@ -2612,10 +2574,10 @@ ds6_sab <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,
 #           start = c(2025, 30), frequency = 52) #12
 
 
-exogen_sab <- cbind(ds1_sab,ds2_sab,ds3_sab)
+exogen_sab <- cbind(ds1_sab,ds2_sab,ds3_sab,ds4_sab)
 exogen1_sab <- head(exogen_sab, length(ts_semana_sabado))
 
-modelo1_sab <- Arima(ts_semana_sabado, order = c(0,1,0), xreg = as.matrix(exogen1_sab), include.mean = TRUE)
+modelo1_sab <- Arima(ts_semana_sabado, order = c(1,1,0), xreg = as.matrix(exogen1_sab), include.mean = TRUE)
  
 # summary(modelo1_sab)
 # resid01 <- modelo1_sab$residuals
@@ -2624,14 +2586,14 @@ modelo1_sab <- Arima(ts_semana_sabado, order = c(0,1,0), xreg = as.matrix(exogen
 # Box.test(resid01, type="Ljung-Box")
  
 exogen2_sab <- matrix(0, nrow = 4, ncol = ncol(modelo1_sab$xreg))
-pronostico_sab <- forecast(modelo1_sab, h = 4, level = c(15), xreg = exogen2_sab)
+pronostico_sab <- forecast(modelo1_sab, h = 4, level = c(35), xreg = exogen2_sab)
 pronostico_sabado <- pronostico_sab$lower[1]
 
 # ==============================================================================
 # DOMINGO
 # ==============================================================================
 df_domingo <- df_dia_norm %>% filter(Detalle == "Domingo")
-ts_semana_domingo <- ts(df_domingo$Promedio, start = c(2025, 44), frequency = 52)
+ts_semana_domingo <- ts(df_domingo$Promedio, start = c(2025, 49), frequency = 52)
 
 modelo_domingo <- auto.arima(ts_semana_domingo)
 # summary(modelo_domingo)
@@ -2641,35 +2603,35 @@ modelo_domingo <- auto.arima(ts_semana_domingo)
 # modelo_domingo$residuals
 
 ds1_dom <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,1,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,1,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 44), frequency = 52) #46
+          start = c(2025, 49), frequency = 52) #34
 ds2_dom <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,1,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 44), frequency = 52) #39
-ds3_dom <- ts(c(0,0,0,0,0,0,0,1,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 44), frequency = 52) #8
-ds4_dom <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     1,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 44), frequency = 52) #41
-ds5_dom <- ts(c(0,0,1,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+          start = c(2025, 49), frequency = 52) #41
+ds3_dom <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,1,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
+          start = c(2025, 49), frequency = 52) #36
+ds4_dom <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,1,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
+          start = c(2025, 49), frequency = 52) #32
+ds5_dom <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,1,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
+                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
+          start = c(2025, 49), frequency = 52) #40
+ds6_dom <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,1,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 44), frequency = 52) #3
-ds6_dom <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,1,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
-                0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
-          start = c(2025, 44), frequency = 52) #19
+          start = c(2025, 49), frequency = 52) #14
 # ds7_dom <- ts(c(0,0,0,0,0,0,0,1,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
 #                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
 #                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,
@@ -2686,10 +2648,10 @@ ds6_dom <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,1,0,     0,0,0,0,0,0,0,
 #                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
 #           start = c(2025, 12), frequency = 52) #16
 
-exogen_dom <- cbind(ds1_dom,ds2_dom)
+exogen_dom <- cbind(ds1_dom,ds2_dom,ds3_dom,ds4_dom)
 exogen1_dom <- head(exogen_dom, length(ts_semana_domingo))
 
-modelo1_dom <- Arima(ts_semana_domingo, order = c(2,2,2), xreg = as.matrix(exogen1_dom), include.mean = TRUE)
+modelo1_dom <- Arima(ts_semana_domingo, order = c(0,1,0), xreg = as.matrix(exogen1_dom), include.mean = TRUE)
 
 # summary(modelo1_dom)
 # resid01 <- modelo1_dom$residuals
@@ -2698,14 +2660,14 @@ modelo1_dom <- Arima(ts_semana_domingo, order = c(2,2,2), xreg = as.matrix(exoge
 # Box.test(resid01, type="Ljung-Box")
  
 exogen2_dom <- matrix(0, nrow = 4, ncol = ncol(modelo1_dom$xreg))
-pronostico_dom <- forecast(modelo1_dom, h = 4, level = c(15), xreg = exogen2_dom)
+pronostico_dom <- forecast(modelo1_dom, h = 4, level = c(35), xreg = exogen2_dom)
 pronostico_domingo <- pronostico_dom$lower[1]
 
 
 library(ggplot2)
 
-x <- c("Lunes 09 Noviembre","Martes 10 Noviembre","Miercoles 11 Noviembre","Jueves 12 Noviembre",
-       "Viernes 13 Noviembre","Sabado 14 Noviembre","Domingo 15 Noviembre")
+x <- c("Lunes 16 Noviembre","Martes 17 Noviembre","Miercoles 18 Noviembre","Jueves 19 Noviembre",
+       "Viernes 20 Noviembre","Sabado 21 Noviembre","Domingo 22 Noviembre")
 # Tu vector de referencia
 y <- c(pronostico_lunes,pronostico_martes,pronostico_miercoles,pronostico_jueves,
        pronostico_viernes,pronostico_sabado,pronostico_domingo)# original
