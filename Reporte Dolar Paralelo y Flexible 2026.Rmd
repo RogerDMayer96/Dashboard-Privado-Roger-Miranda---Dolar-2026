@@ -711,8 +711,8 @@ d_s6 <- ts(ds6, start = c(2025, isoweek(min(promedio_por_semana$Semana))), frequ
 exogen <- ts.intersect(d_s1,d_s2,d_s3)
  
 exogen1 <-window(exogen, start = c(2025, isoweek(min(promedio_por_semana$Semana))),
-                 end=c(2026, 47))
-exogen2<-window(exogen, start = c(2026, 48))
+                 end=c(2026, 48))
+exogen2<-window(exogen, start = c(2026, 49))
 
 exogen2 <- matrix(0, nrow = 14, ncol = 1)
 
@@ -740,8 +740,8 @@ pronostico <- forecast(modelo1,
 pronostico2026 <- data.frame(pronostico)
 
 pronostico2026 <- pronostico2026 %>% 
-  mutate(Fecha = c("29/NOV/2026",
-                   "06/DIC/2026","13/DIC/2026","20/DIC/2026","27/DIC/2026","03/ENE/2027")) %>% 
+  mutate(Fecha = c("06/DIC/2026","13/DIC/2026","20/DIC/2026","27/DIC/2026","03/ENE/2027",
+                   "10/ENE/2027")) %>% 
   select(Fecha, everything())
 
 pronostico2026$Point.Forecast <- round(pronostico2026$Point.Forecast,2)
@@ -766,7 +766,7 @@ pronostico2026$Hi.95 <- round(pronostico2026$Hi.95,2)
 
 row.names(pronostico2026) <- NULL
 kable(pronostico2026,
-      caption = "Pronóstico del valor del Dólar USDT para el 2026 - Noviembre (Semanal)") %>%
+      caption = "Pronóstico del valor del Dólar USDT para el 2026 - Diciembre (Semanal)") %>%
 kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
                 full_width = FALSE, font_size = 12) %>%
   kable_minimal()
@@ -774,7 +774,7 @@ kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
 
 ### Gráfica
 ```{r, fig.width=10, fig.height=6}
-fechas_labels <- c("29 Noviembre 26","06 Diciembre 26","13 Diciembre 26","20 Diciembre 26","27 Diciembre 26","03 Enero 27")
+fechas_labels <- c("06 Diciembre 26","13 Diciembre 26","20 Diciembre 26","27 Diciembre 26","03 Enero 27","10 Enero 27")
 tiempos_x <- as.numeric(time(pronostico$mean))
 
 autoplot(pronostico) +
@@ -785,7 +785,7 @@ autoplot(pronostico) +
   geom_hline(yintercept = pronostico2026$Hi.95[1], linetype = "dashed",
              color = "red", size = 1.1) +
 scale_x_continuous(breaks = tiempos_x, labels = fechas_labels) +
-  coord_cartesian(xlim=c(2026.5,2026.985), ylim=c(9,14.5)) +
+  coord_cartesian(xlim=c(2026.5,2026.999), ylim=c(9.8,14)) +
   labs(title = "Proyección del promedio semanal (Bs) del Dólar Blue",
     subtitle = "Diciembre 2026", y = "Promedio Bs", x = "")  + theme_minimal() +
   theme(plot.background = element_rect(fill = "#0d1117", color = NA),
@@ -806,30 +806,30 @@ scale_x_continuous(breaks = tiempos_x, labels = fechas_labels) +
 
 ### LUNES
 ```{r}
-dias <- c("lunes.26.octubre","lunes.02.noviembre","lunes.09.noviembre","lunes.16.noviembre",
-          "martes.27.octubre","martes.03.noviembre","martes.10.noviembre","martes.17.noviembre",
-          "miercoles.28.octubre","miercoles.04.noviembre","miercoles.11.noviembre","miercoles.18.noviembre",
-          "jueves.29.octubre","jueves.05.noviembre","jueves.12.noviembre","jueves.19.noviembre",
-          "viernes.30.octubre","viernes.06.noviembre","viernes.13.noviembre","viernes.20.noviembre",
-          "sabado.31.octubre","sabado.07.noviembre","sabado.14.noviembre","sabado.21.noviembre",
-          "domingo.01.noviembre","domingo.08.noviembre","domingo.15.noviembre","domingo.22.noviembre")
-fechas <- c("2026-10-26","2026-11-02","2026-11-09","2026-11-16",
-            "2026-10-27","2026-11-03","2026-11-10","2026-11-17",
-            "2026-10-28","2026-11-04","2026-11-11","2026-11-18",
-            "2026-10-29","2026-11-05","2026-11-12","2026-11-19",
-            "2026-10-30","2026-11-06","2026-11-13","2026-11-20",
-            "2026-10-31","2026-11-07","2026-11-14","2026-11-21",
-            "2026-11-01","2026-11-08","2026-11-15","2026-11-22")
+dias <- c("lunes.02.noviembre","lunes.09.noviembre","lunes.16.noviembre","lunes.23.noviembre",
+          "martes.03.noviembre","martes.10.noviembre","martes.17.noviembre","martes.24.noviembre",
+          "miercoles.04.noviembre","miercoles.11.noviembre","miercoles.18.noviembre","miercoles.25.noviembre",
+          "jueves.05.noviembre","jueves.12.noviembre","jueves.19.noviembre","jueves.26.noviembre",
+          "viernes.06.noviembre","viernes.13.noviembre","viernes.20.noviembre","viernes.27.noviembre",
+          "sabado.07.noviembre","sabado.14.noviembre","sabado.21.noviembre","sabado.28.noviembre",
+          "domingo.08.noviembre","domingo.15.noviembre","domingo.22.noviembre","domingo.29.noviembre")
+fechas <- c("2026-11-02","2026-11-09","2026-11-16","2026-11-23",
+            "2026-11-03","2026-11-10","2026-11-17","2026-11-24",
+            "2026-11-04","2026-11-11","2026-11-18","2026-11-25",
+            "2026-11-05","2026-11-12","2026-11-19","2026-11-26",
+            "2026-11-06","2026-11-13","2026-11-20","2026-11-27",
+            "2026-11-07","2026-11-14","2026-11-21","2026-11-28",
+            "2026-11-08","2026-11-15","2026-11-22","2026-11-29")
 
 for (i in 1:length(dias)) {assign(dias[i], df %>% 
                                     filter(format(fecha, "%Y-%m-%d") == fechas[i]))}
 
-dias <- list(lunes.26.octubre,lunes.02.noviembre,lunes.09.noviembre,lunes.16.noviembre)
-dias_nombres <- c("Lunes 26 Octubre","Lunes 02 Noviembre","Lunes 09 Noviembre","Lunes 16 Noviembre")
+dias <- list(lunes.02.noviembre,lunes.09.noviembre,lunes.16.noviembre,lunes.23.noviembre)
+dias_nombres <- c("Lunes 02 Noviembre","Lunes 09 Noviembre","Lunes 16 Noviembre","Lunes 23 Noviembre")
 
 df_semana <- do.call(rbind, dias)
 df_semana$dia <- factor(rep(dias_nombres, sapply(dias, nrow)), levels = dias_nombres)
-df_semana$hora <- as.POSIXct(paste("2026-11-16", format(df_semana$fecha, "%H:%M:%S")))
+df_semana$hora <- as.POSIXct(paste("2026-11-23", format(df_semana$fecha, "%H:%M:%S")))
 library(ggthemes)
 a <- ggplot(df_semana, aes(x = hora, y = (precio))) +
   geom_line(color="#0D5C63") +
@@ -857,12 +857,12 @@ data_lunes <- df_semana
 ### MARTES
 
 ```{r}
-dias <- list(martes.27.octubre,martes.03.noviembre,martes.10.noviembre,martes.17.noviembre)
-dias_nombres <- c("Martes 27 Octubre","Martes 03 Noviembre","Martes 10 Noviembre","Martes 17 Noviembre")
+dias <- list(martes.03.noviembre,martes.10.noviembre,martes.17.noviembre,martes.24.noviembre)
+dias_nombres <- c("Martes 03 Noviembre","Martes 10 Noviembre","Martes 17 Noviembre","Martes 24 Noviembre")
 
 df_semana <- do.call(rbind, dias)
 df_semana$dia <- factor(rep(dias_nombres, sapply(dias, nrow)), levels = dias_nombres)
-df_semana$hora <- as.POSIXct(paste("2026-11-17", format(df_semana$fecha, "%H:%M:%S")))
+df_semana$hora <- as.POSIXct(paste("2026-11-24", format(df_semana$fecha, "%H:%M:%S")))
 
 a <- ggplot(df_semana, aes(x = hora, y = (precio))) +
   geom_line(color="#0D5C63") +
@@ -891,12 +891,12 @@ data_martes <- df_semana
 ### MIERCOLES
 
 ```{r}
-dias <- list(miercoles.28.octubre,miercoles.04.noviembre,miercoles.11.noviembre,miercoles.18.noviembre)
-dias_nombres <- c("Miercoles 28 Octubre","Miercoles 04 Noviembre","Miercoles 11 Noviembre","Miercoles 18 Noviembre")
+dias <- list(miercoles.04.noviembre,miercoles.11.noviembre,miercoles.18.noviembre,miercoles.25.noviembre)
+dias_nombres <- c("Miercoles 04 Noviembre","Miercoles 11 Noviembre","Miercoles 18 Noviembre","Miercoles 25 Noviembre")
 
 df_semana <- do.call(rbind, dias)
 df_semana$dia <- factor(rep(dias_nombres, sapply(dias, nrow)), levels = dias_nombres)
-df_semana$hora <- as.POSIXct(paste("2026-11-18", format(df_semana$fecha, "%H:%M:%S")))
+df_semana$hora <- as.POSIXct(paste("2026-11-25", format(df_semana$fecha, "%H:%M:%S")))
 
 a <- ggplot(df_semana, aes(x = hora, y = (precio))) +
   geom_line(color="#0D5C63") +
@@ -924,12 +924,12 @@ data_miercoles <- df_semana
 ### JUEVES 
 
 ```{r}
-dias <- list(jueves.29.octubre,jueves.05.noviembre,jueves.12.noviembre,jueves.19.noviembre)
-dias_nombres <- c("Jueves 29 Octubre","Jueves 05 Noviembre","Jueves 12 Noviembre","Jueves 19 Noviembre")
+dias <- list(jueves.05.noviembre,jueves.12.noviembre,jueves.19.noviembre,jueves.26.noviembre)
+dias_nombres <- c("Jueves 05 Noviembre","Jueves 12 Noviembre","Jueves 19 Noviembre","Jueves 26 Noviembre")
 
 df_semana <- do.call(rbind, dias)
 df_semana$dia <- factor(rep(dias_nombres, sapply(dias, nrow)), levels = dias_nombres)
-df_semana$hora <- as.POSIXct(paste("2026-11-19", format(df_semana$fecha, "%H:%M:%S")))
+df_semana$hora <- as.POSIXct(paste("2026-11-26", format(df_semana$fecha, "%H:%M:%S")))
 
 a <- ggplot(df_semana, aes(x = hora, y = (precio))) +
   geom_line(color="#0D5C63") +
@@ -957,12 +957,12 @@ data_jueves <- df_semana
 ### VIERNES
 
 ```{r}
-dias <- list(viernes.30.octubre,viernes.06.noviembre,viernes.13.noviembre,viernes.20.noviembre)
-dias_nombres <- c("Viernes 30 Octubre","Viernes 06 Noviembre","Viernes 13 Noviembre","Viernes 20 Noviembre")
+dias <- list(viernes.06.noviembre,viernes.13.noviembre,viernes.20.noviembre,viernes.27.noviembre)
+dias_nombres <- c("Viernes 06 Noviembre","Viernes 13 Noviembre","Viernes 20 Noviembre","Viernes 27 Noviembre")
 
 df_semana <- do.call(rbind, dias)
 df_semana$dia <- factor(rep(dias_nombres, sapply(dias, nrow)), levels = dias_nombres)
-df_semana$hora <- as.POSIXct(paste("2026-11-20", format(df_semana$fecha, "%H:%M:%S")))
+df_semana$hora <- as.POSIXct(paste("2026-11-27", format(df_semana$fecha, "%H:%M:%S")))
 
 a <- ggplot(df_semana, aes(x = hora, y = (precio))) +
   geom_line(color="#0D5C63") +
@@ -990,12 +990,12 @@ data_viernes <- df_semana
 ### SABADO
 
 ```{r}
-dias <- list(sabado.31.octubre,sabado.07.noviembre,sabado.14.noviembre,sabado.21.noviembre)
-dias_nombres <- c("Sabado 31 Octubre","Sabado 07 Noviembre","Sabado 14 Noviembre","Sabado 21 Noviembre")
+dias <- list(sabado.07.noviembre,sabado.14.noviembre,sabado.21.noviembre,sabado.28.noviembre)
+dias_nombres <- c("Sabado 07 Noviembre","Sabado 14 Noviembre","Sabado 21 Noviembre","Sabado 28 Noviembre")
 
 df_semana <- do.call(rbind, dias)
 df_semana$dia <- factor(rep(dias_nombres, sapply(dias, nrow)), levels = dias_nombres)
-df_semana$hora <- as.POSIXct(paste("2026-11-21", format(df_semana$fecha, "%H:%M:%S")))
+df_semana$hora <- as.POSIXct(paste("2026-11-28", format(df_semana$fecha, "%H:%M:%S")))
 
 a <- ggplot(df_semana, aes(x = hora, y = (precio))) +
   geom_line(color="#0D5C63") +
@@ -1023,12 +1023,12 @@ data_sabado <- df_semana
 ### DOMINGO
 
 ```{r}
-dias <- list(domingo.01.noviembre,domingo.08.noviembre,domingo.15.noviembre,domingo.22.noviembre)
-dias_nombres <- c("Domingo 01 Noviembre","Domingo 08 Noviembre","Domingo 15 Noviembre","Domingo 22 Noviembre")
+dias <- list(domingo.08.noviembre,domingo.15.noviembre,domingo.22.noviembre,domingo.29.noviembre)
+dias_nombres <- c("Domingo 08 Noviembre","Domingo 15 Noviembre","Domingo 22 Noviembre","Domingo 29 Noviembre")
 
 df_semana <- do.call(rbind, dias)
 df_semana$dia <- factor(rep(dias_nombres, sapply(dias, nrow)), levels = dias_nombres)
-df_semana$hora <- as.POSIXct(paste("2026-11-22", format(df_semana$fecha, "%H:%M:%S")))
+df_semana$hora <- as.POSIXct(paste("2026-11-29", format(df_semana$fecha, "%H:%M:%S")))
 
 a <- ggplot(df_semana, aes(x = hora, y = (precio))) +
   geom_line(color="#0D5C63") +
@@ -2176,7 +2176,7 @@ ds6 <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,1,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,
 #             0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
 #           start = c(2025, 7), frequency = 52) #21
 
-exogen_lunes <- cbind(ds1,ds2)
+exogen_lunes <- cbind(ds1,ds2,ds3)
 exogen1 <- head(exogen_lunes, length(ts_semana_lunes))
 
 modelo1 <- Arima(ts_semana_lunes, order = c(0,1,0), xreg = as.matrix(exogen1), include.mean = F)
@@ -2189,7 +2189,7 @@ modelo1 <- Arima(ts_semana_lunes, order = c(0,1,0), xreg = as.matrix(exogen1), i
 
 exogen2 <- matrix(0, nrow = 4, ncol = ncol(modelo1$xreg))
 # 3. Ejecuta el pronóstico (ahora sí funcionará sin errores)
-pronostico <- forecast(modelo1, h = 4, level = c(10), xreg = exogen2)
+pronostico <- forecast(modelo1, h = 4, level = c(3), xreg = exogen2)
 pronostico_lunes <- pronostico$lower[1]
 
 # ==============================================================================
@@ -2264,7 +2264,7 @@ modelo1_mar <- Arima(ts_semana_martes, order = c(1,1,0), xreg = as.matrix(exogen
 # Box.test(resid01, type="Ljung-Box")
 
 exogen2_mar <- matrix(0, nrow = 4, ncol = ncol(modelo1_mar$xreg))
-pronostico_mar <- forecast(modelo1_mar, h = 4, level = c(10), xreg = exogen2_mar)
+pronostico_mar <- forecast(modelo1_mar, h = 4, level = c(3), xreg = exogen2_mar)
 pronostico_martes <- pronostico_mar$lower[1]
 
 # ==============================================================================
@@ -2334,7 +2334,7 @@ ds6_mie <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,
 #           start = c(2025, 31), frequency = 52) #53
 
 
-exogen_mie <- cbind(ds1_mie,ds2_mie,ds3_mie,ds4_mie,ds5_mie)
+exogen_mie <- cbind(ds1_mie,ds2_mie,ds3_mie,ds4_mie,ds5_mie,ds6_mie)
 exogen1_mie <- head(exogen_mie, length(ts_semana_miercoles))
 
 modelo1_mie <- Arima(ts_semana_miercoles, order = c(0,1,1), xreg = as.matrix(exogen1_mie), include.mean = TRUE)
@@ -2346,7 +2346,7 @@ modelo1_mie <- Arima(ts_semana_miercoles, order = c(0,1,1), xreg = as.matrix(exo
 # Box.test(resid01, type="Ljung-Box")
 
 exogen2_mie <- matrix(0, nrow = 4, ncol = ncol(modelo1_mie$xreg))
-pronostico_mie <- forecast(modelo1_mie, h = 4, level = c(10), xreg = exogen2_mie)
+pronostico_mie <- forecast(modelo1_mie, h = 4, level = c(3), xreg = exogen2_mie)
 pronostico_miercoles <- pronostico_mie$lower[1]
 
 # JUEVES
@@ -2424,7 +2424,7 @@ modelo1_jue <- Arima(ts_semana_jueves, order = c(2,1,1), xreg = as.matrix(exogen
 # Box.test(resid01, type="Ljung-Box")
 
 exogen2_jue <- matrix(0, nrow = 4, ncol = ncol(modelo1_jue$xreg))
-pronostico_jue <- forecast(modelo1_jue, h = 4, level = c(10), xreg = exogen2_jue)
+pronostico_jue <- forecast(modelo1_jue, h = 4, level = c(3), xreg = exogen2_jue)
 pronostico_jueves <- pronostico_jue$lower[1]
 
 # ==============================================================================
@@ -2504,7 +2504,7 @@ modelo1_vie <- Arima(ts_semana_viernes, order = c(2,1,1), xreg = as.matrix(exoge
 # Box.test(resid01, type="Ljung-Box")
 
 exogen2_vie <- matrix(0, nrow = 4, ncol = ncol(modelo1_vie$xreg))
-pronostico_vie <- forecast(modelo1_vie, h = 4, level = c(10), xreg = exogen2_vie)
+pronostico_vie <- forecast(modelo1_vie, h = 4, level = c(3), xreg = exogen2_vie)
 pronostico_viernes <- pronostico_vie$lower[1]
 
 # ==============================================================================
@@ -2646,7 +2646,7 @@ ds6_dom <- ts(c(0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,
 #                 0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0,     0,0,0,0,0,0,0,0,0,0),
 #           start = c(2025, 12), frequency = 52) #16
 
-exogen_dom <- cbind(ds1_dom,ds2_dom,ds3_dom,ds4_dom,ds5_dom)
+exogen_dom <- cbind(ds1_dom,ds2_dom)
 exogen1_dom <- head(exogen_dom, length(ts_semana_domingo))
 
 modelo1_dom <- Arima(ts_semana_domingo, order = c(0,1,0), xreg = as.matrix(exogen1_dom), include.mean = TRUE)
@@ -2658,14 +2658,14 @@ modelo1_dom <- Arima(ts_semana_domingo, order = c(0,1,0), xreg = as.matrix(exoge
 # Box.test(resid01, type="Ljung-Box")
  
 exogen2_dom <- matrix(0, nrow = 4, ncol = ncol(modelo1_dom$xreg))
-pronostico_dom <- forecast(modelo1_dom, h = 4, level = c(10), xreg = exogen2_dom)
+pronostico_dom <- forecast(modelo1_dom, h = 4, level = c(3), xreg = exogen2_dom)
 pronostico_domingo <- pronostico_dom$lower[1]
 
 
 library(ggplot2)
 
-x <- c("Lunes 23 Noviembre","Martes 24 Noviembre","Miercoles 25 Noviembre","Jueves 26 Noviembre",
-       "Viernes 27 Noviembre","Sabado 28 Noviembre","Domingo 29 Noviembre")
+x <- c("Lunes 30 Noviembre","Martes 01 Diciembre","Miercoles 02 Diciembre","Jueves 03 Diciembre",
+       "Viernes 04 Diciembre","Sabado 05 Diciembre","Domingo 06 Diciembre")
 # Tu vector de referencia
 y <- c(pronostico_lunes,pronostico_martes,pronostico_miercoles,pronostico_jueves,
        pronostico_viernes,pronostico_sabado,pronostico_domingo)# original
